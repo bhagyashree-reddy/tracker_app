@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Checklist History</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f6fb; padding: 24px; }
+        .container { max-width: 900px; margin: auto; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,0.08); }
+        h1 { color: #333; }
+        .today { margin-bottom: 18px; }
+        .checks { display:flex; gap:12px; flex-wrap:wrap; }
+        .check { padding:8px 12px; border-radius:6px; background:#f1f5ff; color:#1f2d78; }
+        /* make the table horizontally scrollable on small screens */
+        .table-wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        table { width:100%; border-collapse:collapse; margin-top:18px; min-width:720px; }
+        th, td { padding:10px; border-bottom:1px solid #eee; text-align:left; }
+        th { background:#fafbfd; }
+        .nav { margin-bottom:12px; }
+        .btn { display:inline-block; padding:8px 12px; background:#667eea; color:white; border-radius:6px; text-decoration:none; }
+        @media (max-width:600px) {
+            body { padding:12px; }
+            .card { padding:14px; }
+            .check { padding:6px 8px; font-size:14px; }
+            th, td { padding:8px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="nav">
+        <a class="btn" href="/">← Back to Dashboard</a>
+        <a class="btn" href="/" style="margin-left:8px; background:#28a745;">Edit Today's Entry</a>
+    </div>
+    <div class="card">
+        <h1>Today's Checklist — {{ today.day }}</h1>
+        <div class="today">
+            <div class="checks">
+                {% for field in ['wake_up_early','treadmill','healthy_diet','water_intake','good_sleep','dsa_practice','revision'] %}
+                    {% if today[field] %}
+                        <div class="check">{{ field.replace('_', ' ').title() }}</div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+
+        <h2>Recent history</h2>
+        <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Wake Early</th>
+                    <th>Treadmill</th>
+                    <th>Healthy Diet</th>
+                    <th>Water</th>
+                    <th>Good Sleep</th>
+                    <th>DSA</th>
+                    <th>Revision</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in history %}
+                <tr>
+                    <td>{{ row['day'] }}</td>
+                    <td>{{ '✔' if row['wake_up_early'] else '👎' }}</td>
+                    <td>{{ '✔' if row['treadmill'] else '👎' }}</td>
+                    <td>{{ '✔' if row['healthy_diet'] else '👎' }}</td>
+                    <td>{{ '✔' if row['water_intake'] else '👎' }}</td>
+                    <td>{{ '✔' if row['good_sleep'] else '👎' }}</td>
+                    <td>{{ '✔' if row['dsa_practice'] else '👎' }}</td>
+                    <td>{{ '✔' if row['revision'] else '' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

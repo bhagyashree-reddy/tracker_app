@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Daily Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body {
+      background: #f8fafc;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont;
+    }
+
+    .card {
+      border-radius: 16px;
+      border: none;
+      box-shadow: 0 10px 30px rgba(15,23,42,.05);
+    }
+
+    .form-control {
+      border-radius: 10px;
+      height: 44px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg,#6366f1,#4f46e5);
+      border: none;
+      border-radius: 10px;
+      height: 44px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container py-5">
+
+  <!-- Top Navigation -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <a href="/" class="btn btn-outline-primary btn-sm">Checklist</a>
+      <a href="/track" class="btn btn-primary btn-sm ms-2">Tracker Dashboard</a>
+    </div>
+    <a href="/logout" class="btn btn-outline-danger btn-sm">Logout</a>
+  </div>
+
+  <!-- Page Title -->
+  <h3 class="fw-bold mb-4 text-center">📊 Daily Tracker Dashboard</h3>
+
+  <!-- Input Forms -->
+  <div class="row g-4 mb-4">
+
+    <!-- Health -->
+    <div class="col-md-6">
+      <div class="card p-4">
+        <h5>❤️ Health</h5>
+        <form method="post" action="/track/health">
+          <div class="row g-3">
+            <div class="col-4">
+              <input type="number" name="water" class="form-control" placeholder="Water (L)" required>
+            </div>
+            <div class="col-4">
+              <input type="number" name="exercise" class="form-control" placeholder="Exercise (min)" required>
+            </div>
+            <div class="col-4">
+              <input type="number" name="sleep" class="form-control" placeholder="Sleep (hrs)" required>
+            </div>
+          </div>
+          <button class="btn btn-primary w-100 mt-3">Save Health</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Career -->
+    <div class="col-md-6">
+      <div class="card p-4">
+        <h5>🎯 Career</h5>
+        <form method="post" action="/track/career">
+          <input type="number" name="study_time" class="form-control mb-3" placeholder="Study Time (min)" required>
+          <input type="text" name="topic" class="form-control mb-3" placeholder="Topic Studied" required>
+          <textarea name="notes" class="form-control mb-3" placeholder="Notes"></textarea>
+          <button class="btn btn-primary w-100">Save Career</button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Charts -->
+  <div class="row g-4 mb-5">
+
+    <div class="col-md-6">
+      <div class="card p-4">
+        <h5 class="mb-3">❤️ Weekly Health</h5>
+        <canvas id="healthChart"></canvas>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card p-4">
+        <h5 class="mb-3">🎯 Weekly Study</h5>
+        <canvas id="careerChart"></canvas>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+const labels = [
+  {% for h in health_logs|reverse %}
+    "{{ h.created_at.strftime('%a') }}",
+  {% endfor %}
+];
+
+const water = [
+  {% for h in health_logs|reverse %}
+    {{ h.water }},
+  {% endfor %}
+];
+
+const exercise = [
+  {% for h in health_logs|reverse %}
+    {{ h.exercise }},
+  {% endfor %}
+];
+
+const sleep = [
+  {% for h in health_logs|reverse %}
+    {{ h.sleep }},
+  {% endfor %}
+];
+
+const study = [
+  {% for c in career_logs|reverse %}
+    {{ c.study_time }},
+  {% endfor %}
+];
+
+new Chart(document.getElementById("healthChart"), {
+  type: "line",
+  data: {
+    labels,
+    datasets: [
+      { label: "Water (L)", data: water, borderWidth: 2 },
+      { label: "Exercise (min)", data: exercise, borderWidth: 2 },
+      { label: "Sleep (hrs)", data: sleep, borderWidth: 2 }
+    ]
+  },
+  options: { responsive: true }
+});
+
+new Chart(document.getElementById("careerChart"), {
+  type: "bar",
+  data: {
+    labels,
+    datasets: [
+      { label: "Study Time (min)", data: study, borderWidth: 2 }
+    ]
+  },
+  options: { responsive: true }
+});
+</script>
+
+</body>
+</html>

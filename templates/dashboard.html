@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Daily Tracker Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            color: white;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+        }
+        
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 10px 20px;
+            border: 2px solid white;
+            border-radius: 6px;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .logout-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: auto;
+        }
+        
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+            animation: slideUp 0.5s ease;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #667eea;
+            margin: 20px 0 15px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+        
+        .section-title:first-child {
+            margin-top: 0;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .checkbox-group:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+        
+        .checkbox-group input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+            margin-right: 12px;
+            accent-color: #667eea;
+        }
+        
+        .checkbox-group label {
+            flex: 1;
+            font-size: 16px;
+            color: #333;
+            cursor: pointer;
+            margin: 0;
+        }
+        
+        .save-btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 17px;
+            font-weight: 600;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .save-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+        
+        .save-btn:active {
+            transform: translateY(0);
+        }
+        
+        .success-msg {
+            text-align: center;
+            margin-top: 15px;
+            color: #28a745;
+            font-weight: 600;
+            font-size: 16px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .info-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .info-box p {
+            margin: 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>📊 Daily Tracker</h1>
+    <a href="/logout" class="logout-btn">Logout</a>
+</div>
+
+<div class="container">
+    <div class="info-box">
+        <p>✨ Keep up with your daily habits and reach your goals!</p>
+    </div>
+    
+    <div class="card">
+        <h2 style="color: #667eea; text-align: center; margin-bottom: 10px;">🎯 Daily Checklist</h2>
+        
+        <div class="section-title">💪 Health & Wellness</div>
+        <div class="checkbox-group">
+            <input type="checkbox" id="wake_up_early">
+            <label for="wake_up_early">Wake Up Early</label>
+        </div>
+        <div class="checkbox-group">
+            <input type="checkbox" id="treadmill">
+            <label for="treadmill">Treadmill / Walking</label>
+        </div>
+        <div class="checkbox-group">
+            <input type="checkbox" id="healthy_diet">
+            <label for="healthy_diet">Healthy Diet</label>
+        </div>
+        <div class="checkbox-group">
+            <input type="checkbox" id="water_intake">
+            <label for="water_intake">Water Intake (8+ glasses)</label>
+        </div>
+        <div class="checkbox-group">
+            <input type="checkbox" id="good_sleep">
+            <label for="good_sleep">Good Sleep (7+ hours)</label>
+        </div>
+
+        <div class="section-title">🚀 Career Development</div>
+        <div class="checkbox-group">
+            <input type="checkbox" id="dsa_practice">
+            <label for="dsa_practice">DSA Practice</label>
+        </div>
+        <div class="checkbox-group">
+            <input type="checkbox" id="revision">
+            <label for="revision">Revision / Learning</label>
+        </div>
+
+        <div class="section-title"> Reminders</div>
+        <div class="checkbox-group">
+            <input type="checkbox" id="remind_water">
+            <label for="remind_water">Remind me to drink water</label>
+        </div>
+        <div class="checkbox-group">
+            <input type="checkbox" id="remind_dsa">
+            <label for="remind_dsa">Remind me to practice DSA</label>
+        </div>
+
+        <div style="text-align:center; margin-top:12px;">
+            <a href="/analytics" class="save-btn" style="display:inline-block; width:auto; padding:10px 16px;">View Weekly Analysis</a>
+        </div>
+
+        <button class="save-btn" onclick="saveChecklist()">💾 Save Progress</button>
+        <div id="msg" class="success-msg"></div>
+    </div>
+</div>
+
+<script>
+async function loadChecklist() {
+    let res = await fetch('/checklist/today');
+    let data = await res.json();
+
+    for (let key in data) {
+        if (document.getElementById(key)) {
+            document.getElementById(key).checked = data[key];
+        }
+    }
+}
+
+async function saveChecklist() {
+    let payload = {
+        wake_up_early: wake_up_early.checked,
+        treadmill: treadmill.checked,
+        healthy_diet: healthy_diet.checked,
+        water_intake: water_intake.checked,
+        good_sleep: good_sleep.checked,
+        dsa_practice: dsa_practice.checked,
+        revision: revision.checked
+    };
+
+    let res = await fetch('/checklist/update', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(payload)
+    });
+
+    let data = await res.json();
+    document.getElementById("msg").innerText = "✅ Saved successfully for today!";
+
+    // after saving, go to the full checklist view showing history
+    setTimeout(() => {
+        window.location.href = '/checklist';
+    }, 1000);
+}
+
+loadChecklist();
+
+// ---- Reminders ----
+function notifyUser(title, body){
+    if (window.Notification && Notification.permission === 'granted'){
+        new Notification(title, { body });
+    } else {
+        // fallback
+        alert(title + '\n' + body);
+    }
+}
+
+function initReminders(){
+    // default intervals (minutes)
+    const waterInterval = 120 * 60 * 1000; // 120 minutes
+    const dsaInterval = 180 * 60 * 1000; // 180 minutes
+
+    const remindWater = localStorage.getItem('remind_water') === 'true';
+    const remindDsa = localStorage.getItem('remind_dsa') === 'true';
+
+    document.getElementById('remind_water').checked = remindWater;
+    document.getElementById('remind_dsa').checked = remindDsa;
+
+    document.getElementById('remind_water').addEventListener('change', (e)=>{
+        localStorage.setItem('remind_water', e.target.checked);
+    });
+    document.getElementById('remind_dsa').addEventListener('change', (e)=>{
+        localStorage.setItem('remind_dsa', e.target.checked);
+    });
+
+    if (Notification && Notification.permission !== 'granted'){
+        Notification.requestPermission().catch(()=>{});
+    }
+
+    if (remindWater){
+        setInterval(()=>{
+            notifyUser('Hydration Reminder','Time to drink some water 💧');
+        }, waterInterval);
+    }
+
+    if (remindDsa){
+        setInterval(()=>{
+            notifyUser('Practice Reminder','Time for DSA practice 🧠');
+        }, dsaInterval);
+    }
+}
+
+initReminders();
+</script>
+
+</body>
+</html>
+
+<script>
+async function loadChecklist() {
+    let res = await fetch('/checklist/today');
+    let data = await res.json();
+
+    for (let key in data) {
+        if (document.getElementById(key)) {
+            document.getElementById(key).checked = data[key];
+        }
+    }
+}
+
+async function saveChecklist() {
+    let payload = {
+        wake_up_early: wake_up_early.checked,
+        treadmill: treadmill.checked,
+        healthy_diet: healthy_diet.checked,
+        water_intake: water_intake.checked,
+        good_sleep: good_sleep.checked,
+        dsa_practice: dsa_practice.checked,
+        revision: revision.checked
+    };
+
+    let res = await fetch('/checklist/update', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(payload)
+    });
+
+    let data = await res.json();
+    document.getElementById("msg").innerText = "Saved successfully for today ✅";
+
+    // after saving, go to the full checklist view showing history
+    setTimeout(() => {
+        window.location.href = '/checklist';
+    }, 500);
+}
+
+loadChecklist();
+</script>
+
+</body>
+</html>

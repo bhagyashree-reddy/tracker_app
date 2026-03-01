@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weekly Analysis</title>
+    <style>
+        body{font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding:24px; background:#f7fafc}
+        .card{background:white;padding:20px;border-radius:8px;max-width:800px;margin:auto;box-shadow:0 6px 20px rgba(0,0,0,0.06)}
+        h1{color:#2b2b2b}
+        .stat{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #f0f4ff}
+        .k{width:220px;color:#667eea;font-weight:700}
+        .v{color:#111}
+        .nav{margin-bottom:12px}
+        .btn{display:inline-block;padding:8px 12px;background:#667eea;color:white;border-radius:6px;text-decoration:none}
+    </style>
+</head>
+<body>
+<div class="nav"><a class="btn" href="/">← Back</a></div>
+<div class="card">
+    <h1>Weekly Health & Career Summary</h1>
+    <div class="stat"><div class="k">Total water (litres):</div><div class="v">{{ summary.total_water_litres }}</div></div>
+    <div class="stat"><div class="k">Exercise days:</div><div class="v">{{ summary.exercise_days }}</div></div>
+    <div class="stat"><div class="k">Average sleep (hrs):</div><div class="v">{{ summary.avg_sleep_hours }}</div></div>
+    <div class="stat"><div class="k">Total study time (hrs):</div><div class="v">{{ summary.total_study_hours }}</div></div>
+    <div style="margin-top:12px;color:#666">Data aggregated over {{ summary.days_counted }} health entries (last 7 days).</div>
+</div>
+</body>
+</html>
